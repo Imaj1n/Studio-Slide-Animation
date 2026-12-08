@@ -96,5 +96,17 @@
     } catch (err) { console.error(err); msg(err.message, 1); }
   };
   addEventListener('beforeunload', e => { if (sigNow() !== base && (scs.length || $('tx').value.trim())) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('message', async e => {
+    const d = e.data;
+    if (!d || d.type !== 'deck:compile') return;
+    try {
+      apply(d.data);
+      if (!scs.length && $('tx').value.trim()) scs.push({ t: $('tx').value.trim(), s: $('sc').value, f: $('fc').value, o: +$('fo').value / 100, b: +$('bl').value || 0, k: $('st').checked });
+      const html = await makeHTML();
+      e.source.postMessage({ type: 'deck:compiled', id: d.id, html }, '*');
+    } catch (err) {
+      e.source.postMessage({ type: 'deck:compiled', id: d.id, error: err.message }, '*');
+    }
+  });
   render();
 })();

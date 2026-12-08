@@ -7,7 +7,8 @@ let slides=[],cur=0,sel=null,ms=new Set(),K=1,pres=false,tr='slide';
 const pv={on:false,p:0,n:0,d:new Set(),w:new Map(),q:0};
 const msg=t=>{$('msg').style.color='';$('msg').textContent=t||''};
 
-function fit(){const r=wrap.getBoundingClientRect();K=Math.min(r.width/960,r.height/540)||1;st.style.transform=`translate(-50%,-50%) scale(${K})`;
+function fit(){const r=wrap.getBoundingClientRect(),pK=K;K=Math.min(r.width/960,r.height/540)||1;if('zoom'in st.style)st.style.zoom=K;else st.style.transform=`scale(${K})`;
+ if(K!==pK)st.querySelectorAll('svg').forEach(g=>{g.style.shapeRendering='geometricPrecision';g.getBoundingClientRect();g.style.shapeRendering=''});
  document.querySelectorAll('.fp').forEach(f=>{if(f.style.top&&f.offsetWidth){
   f.style.left=Math.max(0,Math.min(r.width-f.offsetWidth,parseFloat(f.style.left)))+'px';f.style.top=Math.max(0,Math.min(r.height-f.offsetHeight,parseFloat(f.style.top)))+'px'}})}
 new ResizeObserver(fit).observe(wrap);
@@ -320,7 +321,7 @@ async function doAct(a){
  if(a.k=='v'){it.rv=1;it.el.style.opacity=a.v;await sleep(450);return}
  if(!it.rv){it.rv=1;it.el.style.opacity=1;await sleep(450)}
  if(a.k=='s'){if(it.api&&it.api.to)await it.api.to(a.step-1)}
- else{setT(it,a.cx,a.cy,a.s);await sleep(950)}
+ else{setT(it,a.cx,a.cy,a.s);await sleep(950);if(it.t=='w'){const g=it.el.querySelector('svg');if(g){g.style.shapeRendering='geometricPrecision';g.getBoundingClientRect();g.style.shapeRendering=''}}}
 }
 // Satu cabang: lajur-lajurnya berjalan serentak, langkah ke-r semua lajur selesai dulu sebelum langkah ke-(r+1)
 async function runBr(br){
@@ -408,9 +409,11 @@ function exit(){
  shellImm(false);pres=false;document.body.classList.remove('pres');slides.forEach(s=>s.items.forEach(it=>{it.el.style.opacity='';it.el.style.transform=''}));setCur(cur);requestAnimationFrame(fit);
  if(document.fullscreenElement)document.exitFullscreen();
 }
+$('prevSlide').onclick=e=>{e.stopPropagation();if(pres)prev();else if(cur>0)setCur(cur-1)};
+$('nextSlide').onclick=e=>{e.stopPropagation();if(pres)next();else if(cur<slides.length-1)setCur(cur+1)};
 $('pr').onclick=present;
 wrap.onclick=()=>{if(pres)next()};
-document.onfullscreenchange=()=>{if(!document.fullscreenElement&&pres)exit()};
+document.onfullscreenchange=()=>{if(!document.fullscreenElement&&pres)exit();else if(document.fullscreenElement)requestAnimationFrame(()=>{fit();st.querySelectorAll('svg').forEach(g=>{g.style.shapeRendering='geometricPrecision';g.getBoundingClientRect();g.style.shapeRendering=''})})};
 addEventListener('keydown',e=>{
  if(e.ctrlKey&&e.key.toLowerCase()=='m'){e.preventDefault();togglePM();return}
  const inF=e.target.closest&&e.target.closest('.fp');
@@ -428,6 +431,8 @@ addEventListener('keydown',e=>{
  else if(e.key.startsWith('Arrow')&&ms.size){e.preventDefault();const d=e.shiftKey?10:1;
   const dx=e.key=='ArrowLeft'?-d:e.key=='ArrowRight'?d:0,dy=e.key=='ArrowUp'?-d:e.key=='ArrowDown'?d:0;
   ms.forEach(i=>{i.x+=dx;i.y+=dy;paint(i)});fill();thumbs()}
+ else if(e.key=='ArrowRight'){e.preventDefault();if(cur<slides.length-1)setCur(cur+1)}
+ else if(e.key=='ArrowLeft'){e.preventDefault();if(cur>0)setCur(cur-1)}
 });
 
 // Simpan: salin halaman ini + data proyek tertanam; file hasil langsung membuka mode presentasi
@@ -447,11 +452,56 @@ $('sv').onclick=async()=>{
  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>'+h],{type:'text/html'}));a.download='presentasi.html';a.click();
 };
 
+// Muat deck JSON dari folder decks/ atau file lokal (mendukung widget kind: "geo" | "katex" berformat StudioDB)
+const compilers={};let compSeq=0;const compWait=new Map();
+addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='deck:compiled')return;const w=compWait.get(d.id);if(!w)return;compWait.delete(d.id);d.error?w.no(new Error(d.error)):w.ok(d.html)});
+function getCompiler(kind){
+ const src=kind==='geo'?'../geometri/index.html':kind==='katex'?'../katex/index.html':'';
+ if(!src)return Promise.reject(new Error('Jenis widget tidak dikenal: '+kind));
+ if(compilers[kind])return compilers[kind];
+ return compilers[kind]=new Promise((ok,no)=>{
+  const f=document.createElement('iframe');f.hidden=true;f.style.cssText='position:fixed;left:-9999px;width:960px;height:540px;border:0';
+  f.onload=()=>ok(f);f.onerror=()=>no(new Error('Gagal memuat editor '+kind));f.src=src;document.body.appendChild(f);
+ });
+}
+async function compileWidget(kind,data){
+ const f=await getCompiler(kind),id=++compSeq;
+ const html=await new Promise((ok,no)=>{compWait.set(id,{ok,no});f.contentWindow.postMessage({type:'deck:compile',id,data},'*')});
+ return extract(html);
+}
+async function loadDeckJson(p,label){
+ if(!p||!Array.isArray(p.slides))throw new Error('Format JSON deck tidak valid: properti slides harus berupa array.');
+ msg('Memuat deck'+(label?' “'+label+'”':'')+'…');
+ const out=JSON.parse(JSON.stringify(p));
+ for(const sl of out.slides){
+  const items=sl.items||(Array.isArray(sl)?sl:[]);
+  for(const it of items){
+   if(it.t==='w'&&!it.ex&&it.kind&&it.data){
+    const ex=await compileWidget(it.kind,it.data);
+    if(it.title)ex.title=it.title;
+    it.ex=ex;if(it.h==null&&it.w)it.h=Math.round(it.w*ex.ar);
+   }
+  }
+ }
+ importProj(out,true);fit();
+ if(out.present||new URLSearchParams(location.search).get('present')==='1')present();
+ ok('Deck dimuat: '+out.slides.length+' slide'+(label?' ('+label+')':'')+'.');
+}
+$('iJ').onclick=()=>$('fj').click();
+$('fj').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{await loadDeckJson(JSON.parse(await f.text()),f.name)}catch(err){console.error(err);msg('Gagal memuat JSON: '+err.message)}
+};
+
 // Inisialisasi
-const pe=$('proj');
+const pe=$('proj'),deckParam=new URLSearchParams(location.search).get('deck');
 if(pe){
  const p=JSON.parse(pe.textContent);tr=p.tr||'slide';$('tr').value=tr;
  p.slides.forEach(d=>addSlide(d.items||d,slides.length,d));setCur(0);fit();if(p.present)present();
+}else if(deckParam){
+ const clean=deckParam.replace(/^\/+|(\.\.\/)+/g,'').replace(/^decks\//,'');
+ fetch('../../decks/'+clean).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' saat mengambil decks/'+clean);return r.json()})
+  .then(p=>loadDeckJson(p,clean)).catch(err=>{console.error(err);msg('Gagal memuat deck “'+clean+'”: '+err.message)});
 }else{
  addSlide([
   {t:'x',x:80,y:190,w:800,h:90,txt:'Judul Presentasi',fs:54,col:'#0f172a',b:1,al:'center'},

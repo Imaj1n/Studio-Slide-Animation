@@ -104,5 +104,16 @@
     } catch (err) { console.error(err); msg(err.message, 1); }
   };
   addEventListener('beforeunload', e => { if (sigNow() !== base && (SC.length || S.length)) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('message', e => {
+    const d = e.data;
+    if (!d || d.type !== 'deck:compile') return;
+    try {
+      apply(d.data);
+      if (!SC.length && S.length) { SC.push(JSON.stringify(S)); SP.push(psn()); }
+      e.source.postMessage({ type: 'deck:compiled', id: d.id, html: buildDoc() }, '*');
+    } catch (err) {
+      e.source.postMessage({ type: 'deck:compiled', id: d.id, error: err.message }, '*');
+    }
+  });
   render();
 })();

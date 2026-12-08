@@ -10,17 +10,18 @@
  <input type="file" id="fi" accept=".html,.htm" hidden>
  <span>Transisi</span>
  <select id="tr"><option value="slide">Geser</option><option value="fade">Pudar</option><option value="zoom">Zoom</option></select>
- <button id="mu" title="Slide naik">↑</button><button id="md" title="Slide turun">↓</button><button id="dS">Hapus slide</button><button id="pvm" title="Lihat kondisi slide setelah tiap klik urutan, sambil tetap bisa menggeser objek ( [ dan ] = mundur/maju )">👁 Step Preview</button>
+ <button id="mu" title="Slide naik" aria-label="Move slide up">↑</button><button id="md" title="Slide turun" aria-label="Move slide down">↓</button><button id="dS">Hapus slide</button><button id="pvm" title="Lihat kondisi slide setelah tiap klik urutan, sambil tetap bisa menggeser objek ( [ dan ] = mundur/maju )">👁 Step Preview</button>
  <span class="sp"></span><span id="msg"></span>
+ <button id="iJ" title="Muat deck presentasi dari file .json" aria-label="Import deck JSON">📥 Import JSON</button><input type="file" id="fj" accept=".json,application/json" hidden>
  <button id="oP" title="Buka file hasil Simpan .html untuk diedit (mengganti presentasi saat ini)">📂 Buka presentasi</button><input type="file" id="fo" accept=".html,.htm" hidden>
  <label title="Jika dicentang, file hasil simpan langsung membuka mode presentasi (Esc untuk mengedit)"><input type="checkbox" id="pa" checked> buka langsung presentasi</label>
- <button id="sv">💾 Simpan .html</button><button id="pr" class="pri">▶ Presentasi</button>
+ <button id="sv">💾 Simpan .html</button><button id="pr" class="pri" aria-label="Presentasi">▶ Presentasi</button>
 </div>
 <div id="main">
  <div id="rail"></div>
- <div id="wrap"><div id="st"></div><div id="fl"></div><button id="pmb" title="Slider (Ctrl+M)">🎚 Slider</button></div>
+ <div id="wrap"><div id="st"></div><div id="fl"></div><div id="snav"><button id="prevSlide" aria-label="Previous slide" title="Slide sebelumnya (←)">◀</button><button id="nextSlide" aria-label="Next slide" title="Slide berikutnya (→)">▶</button></div><button id="pmb" aria-label="Toggle parameter slider" title="Slider (Ctrl+M)">🎚 Slider</button></div>
  <div id="side"><div id="pvb" hidden><b>Step Preview</b>
-  <div class="pvr"><button id="pv0" title="Kondisi awal">⏮</button><button id="pvp" title="Mundur ( [ )">◀</button><span id="pvl">0 / 0</span><button id="pvn" title="Maju ( ] )">▶</button><button id="pv9" title="Langkah terakhir">⏭</button></div>
+  <div class="pvr"><button id="pv0" title="Kondisi awal" aria-label="First step">⏮</button><button id="pvp" title="Mundur ( [ )" aria-label="Previous step">◀</button><span id="pvl">0 / 0</span><button id="pvn" title="Maju ( ] )" aria-label="Next step">▶</button><button id="pv9" title="Langkah terakhir" aria-label="Last step">⏭</button></div>
   <input type="range" id="pvs" min="0" max="0" value="0" style="width:100%;margin-top:6px">
   <p class="h" id="pvt" style="margin:4px 0 0"></p>
   <p class="h" style="font-size:11px;margin:4px 0 0">Objek yang belum muncul tampil samar. Seret objek yang sudah muncul untuk mengatur posisi dasarnya (mis. teks B agar tidak menimpa A). Objek yang dipindah urutan (A&gt;kiri-atas) diatur lewat teks urutan.</p></div>

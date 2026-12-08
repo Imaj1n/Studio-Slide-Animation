@@ -18,6 +18,11 @@
   }
   const route = () => show(location.hash.slice(1));
   addEventListener('hashchange', route);
+  const deck = new URLSearchParams(location.search).get('deck');
+  if (deck) {
+    panes.slide.src = 'apps/slide/index.html?deck=' + encodeURIComponent(deck);
+    if (!location.hash) location.hash = 'slide';
+  }
   route();
 
   // ---- sidebar: ciutkan / buka (ingat pilihan) ----

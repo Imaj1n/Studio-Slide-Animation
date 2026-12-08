@@ -16,8 +16,8 @@ button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
 .th b{position:absolute;left:3px;top:1px;font-size:10px;color:#64748b}
 .th i{position:absolute;background:#94a3b8;opacity:.6}
 .th i.w{background:#2563eb}
-#wrap{flex:1;position:relative;overflow:hidden;min-width:0}
-#st{position:absolute;left:50%;top:50%;width:960px;height:540px;background:#fff;overflow:hidden;box-shadow:0 2px 16px #0003;color:#0f172a;font-family:var(--sans)}
+#wrap{flex:1;position:relative;overflow:hidden;min-width:0;display:flex;align-items:center;justify-content:center}
+#st{position:relative;flex:none;width:960px;height:540px;background:#fff;overflow:hidden;box-shadow:0 2px 16px #0003;color:#0f172a;font-family:var(--sans)}
 #side{width:210px;padding:10px;overflow:auto;background:var(--pn);border-left:1px solid var(--bd)}
 #side label{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
 #side input[type=number]{width:80px}
@@ -54,6 +54,8 @@ button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
 .fp #pm{position:static!important;transform:none!important;max-width:none!important;box-shadow:none!important;background:none!important;border:0!important;padding:0 10px 6px!important}
 #pmb{position:absolute;right:10px;bottom:10px;z-index:21;display:none;opacity:.4}
 #pmb:hover{opacity:.95}
+#snav{position:absolute;left:10px;bottom:10px;z-index:21;display:flex;gap:6px;opacity:.45;transition:opacity .15s}
+#snav:hover,#snav:focus-within{opacity:.95}
 .rz{display:none;position:absolute;right:-6px;bottom:-6px;width:14px;height:14px;background:var(--ac);cursor:nwse-resize;border-radius:3px}
 .it.sel .rz{display:block}
 .pvh{pointer-events:none!important}

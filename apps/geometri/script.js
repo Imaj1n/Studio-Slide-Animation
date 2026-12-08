@@ -10,11 +10,11 @@ $('sc').value=css('--line');
 let PV={th:.8},PM={th:[0,6.2832]},PP={},SP=[],pver=0;const CC=new Map();if(PPR){PV=PPR.v;PM=PPR.m;SP=PPR.sp}
 let U0=1;const CAM={cx:0,cy:0,lz:0},setU=()=>{U=U0*Math.exp(CAM.lz)};
 const X=v=>W/2+(v-CAM.cx)*U,Y=v=>H/2-(v-CAM.cy)*U,add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
-function fit(){const d=devicePixelRatio||1;W=cv.clientWidth;H=W*9/16;U0=W/16;setU();cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);dirty=1}
+function fit(){const d=devicePixelRatio||1;W=cv.clientWidth;if(!W)return;H=W*9/16;U0=W/16;setU();const w=Math.round(W*d),h=Math.round(H*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);dirty=1}
 const toW0=(s,l)=>{const c=Math.cos(s.r),n=Math.sin(s.r),a=l[0]*s.sx,b=l[1]*s.sy;return[s.x+a*c-b*n,s.y+a*n+b*c]};
 const toW=(s,l)=>{const w=toW0(s,l),P=s.par!=null&&parOf(s);return P?gm(P,w):w};
 const toL=(s,w)=>{const c=Math.cos(s.r),n=Math.sin(s.r),a=w[0]-s.x,b=w[1]-s.y;return[(a*c+b*n)/(s.sx||1e-6),(-a*n+b*c)/(s.sy||1e-6)]};
-const mk=(t,x,y)=>({id:uid++,t,x,y,r:0,sx:1,sy:1,s:$('sc').value,f:$('fc').value,o:$('fo').value/100,dh:+$('dh').value});
+const mk=(t,x,y)=>({id:uid++,t,x,y,r:0,sx:1,sy:1,s:$('sc').value,f:$('fc').value,o:t=='q'?0:$('fo').value/100,dh:+$('dh').value});
 const clone=s=>({...JSON.parse(JSON.stringify(s)),id:uid++});
 const snp=()=>{UN.push(JSON.stringify(S));if(UN.length>50)UN.shift()};
 function tw1(o,to,cb,d){tw.push({o,f:Object.fromEntries(Object.keys(to).map(k=>[k,o[k]])),t:to,m:0,d:d||.45,cb})}
@@ -62,7 +62,7 @@ function grow(c){const t={sx:c.sx,sy:c.sy};c.sx=c.sy=.001;S.push(c);sel=c;tw1(c,
 function paste(at){if(!clip||!clip.length)return;snp();pc++;const cs=clip.map(clone),idm=new Map(clip.map((c,i)=>[c.id,cs[i].id]));{const gm2=new Map();let nx=Math.max(0,...S.map(q=>q.gid||0));cs.forEach(c=>{if(c.gid!=null){if(!gm2.has(c.gid))gm2.set(c.gid,++nx);c.gid=gm2.get(c.gid)}})}cs.forEach(c=>{if(c.par!=null&&idm.has(c.par))c.par=idm.get(c.par)});
  const top=cs.filter(c=>!(c.par!=null&&cs.some(z=>z.id==c.par)));
  if(at){const bx=Math.min(...top.map(c=>c.x)),by=Math.min(...top.map(c=>c.y));top.forEach(c=>{c.x+=at[0]-bx;c.y+=at[1]-by})}else top.forEach(c=>{c.x+=.5*pc;c.y-=.5*pc});
- cs.forEach(c=>{if(c.bd&&!c.par){delete c.bd.x;delete c.bd.y}grow(c)});ms=cs.slice();sel=cs[cs.length-1]}
+ cs.forEach(c=>{if((at||pc>0)&&c.bd&&!c.par){delete c.bd.x;delete c.bd.y}grow(c)});ms=cs.slice();sel=cs[cs.length-1]}
 function dup(){if(!grp().length)return;cp();paste()}
 function del(){const g=withKids(grp());if(!g.length)return;snp();sel=null;ms=[];g.forEach(s=>tw1(s,{sx:.001,sy:.001},()=>{S=S.filter(q=>q!=s)}));nl();sync()}
 function undo(){if(!UN.length)return;const id=sel&&sel.id;tw=[];pen=null;ms=[];S=JSON.parse(UN.pop());sel=S.find(s=>s.id==id)||null;nl();sync();dirty=1}
@@ -79,6 +79,7 @@ const sn=v=>$('sg').checked?Math.round(v*4)/4:v;
 cv.onmousedown=e=>{if(e.button==1)e.preventDefault()};
 cv.onpointerdown=e=>{if(e.button==1&&!mo){e.preventDefault();cv.setPointerCapture(e.pointerId);dr={k:'pan',x:e.clientX,y:e.clientY,cx:CAM.cx,cy:CAM.cy};return}if(e.button||mo||PRE)return;cv.setPointerCapture(e.pointerId);const raw=pt(e),p=raw.map(sn);
  if(GR.pick){GR.pick=0;GR.m='x';GR.px=p[0];GR.py=p[1];rotUi();st();dirty=1;return}
+ if(tool=='h'){cv.style.cursor='grabbing';dr={k:'pan',x:e.clientX,y:e.clientY,cx:CAM.cx,cy:CAM.cy};return}
  if(tool=='p'){penDown(p);return}
  if(tool=='f'){dr={k:'free',pts:[raw],par:boxAt(raw)};return}
  if(tool=='t'){snp();const s=mk('T',p[0],p[1]);s.tm=1;s.tx='\\theta = @{th}';S.push(s);sel=s;ms=[];setTool('v');nl();sync();dirty=1;setTimeout(()=>tEdit(s,1),120);return}
@@ -111,7 +112,7 @@ cv.onpointermove=e=>{const raw=pt(e),p=raw.map(sn);mp=raw;st();if(!dr){hv(raw);r
   else if(k=='e'){const o=toW(s,[i?-1:1,0]),[A,B]=i?[o,p]:[p,o];s.x=(A[0]+B[0])/2;s.y=(A[1]+B[1])/2;s.sx=Math.max(.02,Math.hypot(B[0]-A[0],B[1]-A[1])/2);s.r=Math.atan2(B[1]-A[1],B[0]-A[0])}
   else{const l=toL(s,p),N=s.n[i];if(k=='n')N.p=l;else{const d=[l[0]-N.p[0],l[1]-N.p[1]],m=[-d[0],-d[1]];if(k=='a'){N.a=d;if(!e.altKey)N.b=m}else{N.b=d;if(!e.altKey)N.a=m}}}}
  sync();dirty=1};
-cv.onpointerup=()=>{if(dr&&dr.k=='box')boxSel();if(dr&&dr.k=='free')freeEnd();if(dr&&dr.k=='new'){const s=dr.s;if(!dr.mv||dr.mv<.15)tw1(s,{sx:s.dot?.07:s.t=='G'?2.4:1,sy:s.dot?.07:s.t=='G'?1.5:1});setTool('v')}dr=null;nl();sync();dirty=1};
+cv.onpointerup=()=>{if(dr&&dr.k=='pan')cv.style.cursor=tool=='h'?'grab':'default';if(dr&&dr.k=='box')boxSel();if(dr&&dr.k=='free')freeEnd();if(dr&&dr.k=='new'){const s=dr.s;if(!dr.mv||dr.mv<.15)tw1(s,{sx:s.dot?.07:s.t=='G'?2.4:1,sy:s.dot?.07:s.t=='G'?1.5:1});setTool('v')}dr=null;nl();sync();dirty=1};
 cv.ondblclick=e=>{if(pen){pen.n.pop();endPen();return}if(tool=='v'&&!mo&&!PRE){const h=hit(pt(e));if(h&&h.t=='T'){sel=h;ms=[h];nl();sync();dirty=1;tEdit(h)}}};
 cv.oncontextmenu=e=>{e.preventDefault();if(pen||mo||PRE)return;const raw=pt(e);{const h=hit(raw);if(!(h&&grp().includes(h)))ms=[];sel=h}cmP=raw;nl();sync();dirty=1;const m=$('cm');m.innerHTML='';
  [['Salin',cp,!sel],['Tempel di sini',()=>paste(cmP),!clip],['Duplikat',dup,!sel],['Hapus',del,!sel]].forEach(([l,f,d])=>{const b=document.createElement('button');b.textContent=l;b.disabled=d;b.onclick=()=>{m.hidden=true;f()};m.appendChild(b)});
@@ -122,14 +123,14 @@ addEventListener('keydown',e=>{if(mo||PRE)return;if(/INPUT|TEXTAREA/.test(e.targ
  else if(k=='delete'||k=='backspace')del();else if(k=='enter'||k=='escape'){if(pen)endPen();else if(k=='escape'){sel=null;ms=[];nl();sync();dirty=1}}
  else if(k.startsWith('arrow')&&!m&&tool=='v'&&grp().length&&!tw.some(t=>t.u)){e.preventDefault();const u=e.shiftKey?1:.25,d={arrowleft:[-u,0],arrowright:[u,0],arrowup:[0,u],arrowdown:[0,-u]}[k],t=Date.now();if(t-NUD>700)snp();NUD=t;
   gTop(grp()).forEach(q=>{if(q.bd){delete q.bd.x;delete q.bd.y}q.x+=d[0];q.y+=d[1]});sync();dirty=1}
- else if(!m&&k.length==1&&'vcrlpwdtgf'.includes(k))setTool(k)});
+ else if(!m&&k.length==1&&'vhcrlpwdtgf'.includes(k))setTool(k)});
 let NUD=0;
 // ---- UI ----
 const lb=(t,el)=>{const l=document.createElement('label');l.append(t,el);return l},bt=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
-const MSG={g:'Kotak koordinat: seret dari titik tengah. Saat kotak terpilih, kurva baru (Kurva cepat, persamaan, Coret) masuk ke dalamnya',f:'Coret: gambar bebas di kanvas; mulai di dalam kotak koordinat agar masuk ke kotak itu',d:'Titik: klik di mana saja (isi rumus x, y untuk menggerakkannya)',t:'Teks: klik; bagian {rumus} dihitung langsung dari parameter',v:'Pilih: geser bentuk · kotak sudut = skala · lingkaran atas = putar · klik kanan = salin/tempel · seret area kosong = pilih banyak · pilihan banyak: tombol 🔒 Kunci bersama = bergerak kaku saat transisi · seret isi kotak = geser · kotak kecil = skala (Alt dari pusat, Shift proporsional) · titik bulat di atas = putar · tanda panah = geser halus',c:'Lingkaran: klik, atau tarik dari pusat',r:'Kotak: klik, atau tarik dari pusat',l:'Garis: tarik dari titik awal ke akhir',w:'Vektor: tarik dari pangkal ke ujung panah',p:'Kurva: klik = titik sudut, tarik = titik halus · klik titik pertama / dobel-klik / Enter = selesai'};
+const MSG={h:'Geser: seret kanvas untuk menggeser sudut pandang layar',g:'Kotak koordinat: seret dari titik tengah. Saat kotak terpilih, kurva baru (Kurva cepat, persamaan, Coret) masuk ke dalamnya',f:'Coret: gambar bebas di kanvas; mulai di dalam kotak koordinat agar masuk ke kotak itu',d:'Titik: klik di mana saja (isi rumus x, y untuk menggerakkannya)',t:'Teks: klik; bagian {rumus} dihitung langsung dari parameter',v:'Pilih: geser bentuk · kotak sudut = skala · lingkaran atas = putar · klik kanan = salin/tempel · seret area kosong = pilih banyak · pilihan banyak: tombol 🔒 Kunci bersama = bergerak kaku saat transisi · seret isi kotak = geser · kotak kecil = skala (Alt dari pusat, Shift proporsional) · titik bulat di atas = putar · tanda panah = geser halus',c:'Lingkaran: klik, atau tarik dari pusat',r:'Kotak: klik, atau tarik dari pusat',l:'Garis: tarik dari titik awal ke akhir',w:'Vektor: tarik dari pangkal ke ujung panah',p:'Kurva: klik = titik sudut, tarik = titik halus · klik titik pertama / dobel-klik / Enter = selesai'};
 function st(){$('st').textContent=`x = ${mp[0].toFixed(2)}, y = ${mp[1].toFixed(2)}  ·  `+(GR.pick?'Klik titik di kanvas untuk dijadikan pusat putar':MSG[tool])}
-function setTool(t){if(pen&&t!='p')endPen();tool=t;[...$('tb').children].forEach(b=>b.classList.toggle('on',b.dataset.t==t));cv.style.cursor=t=='v'?'default':'crosshair';st()}
-[['v','⬚ Pilih'],['c','○ Lingkaran'],['r','□ Kotak'],['l','╱ Garis'],['w','→ Vektor'],['p','∿ Kurva'],['d','● Titik'],['t','T Teks'],['g','▦ Kotak koordinat'],['f','✎ Coret']].forEach(([t,l])=>{const b=bt(l,()=>setTool(t));b.dataset.t=t;$('tb').append(b)});
+function setTool(t){if(pen&&t!='p')endPen();tool=t;[...$('tb').children].forEach(b=>b.classList.toggle('on',b.dataset.t==t));cv.style.cursor=t=='v'?'default':t=='h'?'grab':'crosshair';st()}
+[['v','⬚ Pilih'],['h','✋ Geser'],['c','○ Lingkaran'],['r','□ Kotak'],['l','╱ Garis'],['w','→ Vektor'],['p','∿ Kurva'],['d','● Titik'],['t','T Teks'],['g','▦ Kotak koordinat'],['f','✎ Coret']].forEach(([t,l])=>{const b=bt(l,()=>setTool(t));b.dataset.t=t;$('tb').append(b)});
 [['Salin',cp],['Tempel',()=>paste()],['Duplikat',dup],['Hapus',del],['↶ Urungkan',undo],['↻ 90°',()=>grp().forEach(q=>tw1(q,{r:q.r+PI/2}))],['↺ −90°',()=>grp().forEach(q=>tw1(q,{r:q.r-PI/2}))],['× 2',()=>scBy(2)],['× ½',()=>scBy(.5)]].forEach(([l,f])=>$('ac').append(bt(l,f)));
 const FL=[['x','x'],['y','y'],['r','putar °/rad'],['sx','skala x'],['sy','skala y'],['op','opasitas'],['fs','ukuran']];
 FL.forEach(([k,l])=>{const i=document.createElement('input');i.type='text';i.style.cssText='flex:none;min-width:0;width:88px';i.id='f'+k;i.onfocus=snp;i.oninput=()=>{const v=i.value.trim();if(!sel||v==='')return;if(isFinite(+v)){if(sel.bd)delete sel.bd[k];sel[k]=k=='r'?+v*PI/180:+v;i.style.borderColor=''}else if(cf(v,[])){(sel.bd=sel.bd||{})[k]=v;i.style.borderColor='var(--acc)'}dirty=1};$('fl').append(lb(l,i))});
@@ -152,7 +153,7 @@ function nl(){const e=$('nl');if(!sel||sel.t!='T')nlT=null;e.innerHTML='';if(typ
  sel.n.forEach((n,i)=>{const r=document.createElement('div');r.className='row';
   const mi=ax=>{const x=document.createElement('input');x.type='number';x.step=.1;x.id='n'+ax+i;x.onfocus=snp;x.oninput=()=>{if(x.value==='')return;const w=toW(sel,n.p);w[ax=='x'?0:1]=+x.value;n.p=toL(sel,w);dirty=1};return x};
   r.append('#'+(i+1),lb('x',mi('x')),lb('y',mi('y')),bt('⌒ halus',()=>{snp();smooth(i)}),bt('◇ sudut',()=>{snp();n.a=[0,0];n.b=[0,0];dirty=1}));e.append(r)});sync()}
-fit();addEventListener('resize',fit);setTool('v');requestAnimationFrame(frame);
+fit();addEventListener('resize',fit);new ResizeObserver(fit).observe($('cvw'));setTool('v');requestAnimationFrame(frame);
 // ---- persamaan ----
 const FN='sin cos tan asin acos atan atan2 sinh cosh tanh exp log sqrt abs floor ceil sign pow min max'.split(' ');
 function cmp(src,vs){let s=src.replace(/\^/g,'**').replace(/-\s*([\w.]+(?:\([^()]*\))?|\([^()]*\))\s*\*\*\s*(-?[\w.]+(?:\([^()]*\))?|\([^()]*\))/g,'-($1**$2)').replace(/π/g,'pi').replace(/θ/g,'th').replace(/(?<![a-z_\d.])(\d+\.?\d*)\s*(?=[a-z(])/gi,'$1*').replace(/\)\s*(?=[a-z\d(])/gi,')*');
