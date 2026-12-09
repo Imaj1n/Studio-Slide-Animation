@@ -1,0 +1,30 @@
+- generic [ref=e1]:
+  - main [ref=e21]:
+    - iframe [active] [ref=e22]:
+      - generic [ref=f3e23]:
+        - generic [ref=f3e60]:
+          - generic [ref=f3e61]: "Visualisasi Kartesian: Solusi Laplace vs Poisson (1D)"
+          - generic [ref=f3e63]: Pada kasus 1D, Laplace (u'' = 0) menghasilkan garis lurus (kelengkungan nol), sedangkan Poisson (u'' = f) melengkung akibat sumber.
+          - generic [ref=f3e65]:
+            - generic:
+              - generic:
+                - img:
+                  - generic:
+                    - generic: "-8"
+                    - generic: "-6"
+                    - generic: "-4"
+                    - generic: "-2"
+                    - generic: "2"
+                    - generic: "4"
+                    - generic: "6"
+                    - generic: "8"
+                    - generic: "-4"
+                    - generic: "-2"
+                    - generic: "2"
+                    - generic: "4"
+          - generic [ref=f3e67]: "• Laplace: kelengkungan 0 (linier) • Poisson: ada puncak/cekungan sesuai sumber f(x)"
+        - generic [ref=f3e25]:
+          - button "Previous slide" [active] [ref=f3e26] [cursor=pointer]: ◀
+          - button "Next slide" [ref=f3e27] [cursor=pointer]: ▶
+        - button "Toggle parameter slider" [ref=f3e51] [cursor=pointer]: 🎚 Slider
+  - status

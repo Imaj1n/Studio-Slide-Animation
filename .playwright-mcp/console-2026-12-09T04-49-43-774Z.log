@@ -1,0 +1,1 @@
+[     119ms] [WARNING] Failed to execute 'requestFullscreen' on 'Element': API can only be initiated by a user gesture. @ http://localhost:8765/sample-out.html:1

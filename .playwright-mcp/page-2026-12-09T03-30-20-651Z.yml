@@ -1,0 +1,30 @@
+- generic [ref=e1]:
+  - main [ref=e21]:
+    - iframe [active] [ref=e22]:
+      - generic [ref=f3e23]:
+        - generic [ref=f3e72]:
+          - generic [ref=f3e73]: 4. Visualisasi Kurva f(x) dan Turunannya f'(x)
+          - generic [ref=f3e75]: Nilai fungsi turunan f'(x) di setiap titik x sama dengan kemiringan garis singgung kurva f(x) pada absis tersebut.
+          - generic [ref=f3e77]:
+            - generic:
+              - generic:
+                - img:
+                  - generic:
+                    - generic: "-8"
+                    - generic: "-6"
+                    - generic: "-4"
+                    - generic: "-2"
+                    - generic: "2"
+                    - generic: "4"
+                    - generic: "6"
+                    - generic: "8"
+                    - generic: "-4"
+                    - generic: "-2"
+                    - generic: "2"
+                    - generic: "4"
+          - generic [ref=f3e79]: "• Biru: f(x) = 0.25x² • Merah: garis singgung di x • Hijau: f'(x) = 0.5x Saat x < 0, f'(x) < 0 (turun). Saat x = 0, f'(0) = 0 (datar). Saat x > 0, f'(x) > 0 (naik)."
+        - generic [ref=f3e25]:
+          - button "Previous slide" [ref=f3e26] [cursor=pointer]: ◀
+          - button "Next slide" [active] [ref=f3e27] [cursor=pointer]: ▶
+        - button "Toggle parameter slider" [ref=f3e54] [cursor=pointer]: 🎚 Slider
+  - status

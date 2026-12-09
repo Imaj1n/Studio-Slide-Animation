@@ -1,0 +1,12 @@
+- generic [ref=e1]:
+  - main [ref=e21]:
+    - iframe [active] [ref=e22]:
+      - generic [ref=f3e23]:
+        - generic [ref=f3e64]:
+          - generic [ref=f3e65]: "3. Penurunan Aljabar: Turunan f(x) = x²"
+          - generic [ref=f3e67]: "Substitusikan f(x) = x² ke dalam definisi limit turunan (klik lanjut untuk tiap langkah):"
+          - generic [ref=f3e70]: "Secara umum, aturan pangkat memberikan: jika f(x) = xⁿ, maka df/dx = n · xⁿ⁻¹."
+        - generic [ref=f3e25]:
+          - button "Previous slide" [ref=f3e26] [cursor=pointer]: ◀
+          - button "Next slide" [active] [ref=f3e27] [cursor=pointer]: ▶
+  - status

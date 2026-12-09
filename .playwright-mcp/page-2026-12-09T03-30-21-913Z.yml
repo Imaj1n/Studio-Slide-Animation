@@ -1,0 +1,30 @@
+- generic [ref=e1]:
+  - main [ref=e21]:
+    - iframe [active] [ref=e22]:
+      - generic [ref=f3e23]:
+        - generic [ref=f3e81]:
+          - generic [ref=f3e82]: "5. Contoh Lain: Turunan Fungsi Sinus di Kartesian"
+          - generic [ref=f3e84]: Kemiringan garis singgung kurva y = sin(x) di setiap absis x tepat sama dengan nilai fungsi cos(x).
+          - generic [ref=f3e86]:
+            - generic:
+              - generic:
+                - img:
+                  - generic:
+                    - generic: "-8"
+                    - generic: "-6"
+                    - generic: "-4"
+                    - generic: "-2"
+                    - generic: "2"
+                    - generic: "4"
+                    - generic: "6"
+                    - generic: "8"
+                    - generic: "-4"
+                    - generic: "-2"
+                    - generic: "2"
+                    - generic: "4"
+          - generic [ref=f3e88]: "• Biru: y = sin(x) • Merah: garis singgung • Hijau: y = cos(x) Saat x = 0, gradien sin(x) bernilai cos(0) = 1. Saat x = π/2, gradiennya 0."
+        - generic [ref=f3e25]:
+          - button "Previous slide" [ref=f3e26] [cursor=pointer]: ◀
+          - button "Next slide" [active] [ref=f3e27] [cursor=pointer]: ▶
+        - button "Toggle parameter slider" [ref=f3e54] [cursor=pointer]: 🎚 Slider
+  - status

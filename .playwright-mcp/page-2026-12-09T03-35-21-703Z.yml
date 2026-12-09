@@ -1,0 +1,12 @@
+- generic [ref=e1]:
+  - main [ref=e21]:
+    - iframe [active] [ref=e22]:
+      - generic [ref=f3e23]:
+        - generic [ref=f3e45]:
+          - generic [ref=f3e46]: "Transformasi Fourier: Kupu-Kupu → Bunga"
+          - generic [ref=f3e48]: Tekan panah kanan (→) untuk melihat kupu-kupu bertransformasi menjadi bunga
+        - generic [ref=f3e25]:
+          - button "Previous slide" [ref=f3e26] [cursor=pointer]: ◀
+          - button "Next slide" [active] [ref=f3e27] [cursor=pointer]: ▶
+        - button "Toggle parameter slider" [ref=f3e51] [cursor=pointer]: 🎚 Slider
+  - status

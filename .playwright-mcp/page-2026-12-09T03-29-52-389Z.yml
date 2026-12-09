@@ -1,0 +1,30 @@
+- generic [ref=e1]:
+  - main [ref=e21]:
+    - iframe [active] [ref=e22]:
+      - generic [ref=f3e23]:
+        - generic [ref=f3e55]:
+          - generic [ref=f3e56]: "2. Limit h → 0: Garis Sekan Menjadi Garis Singgung"
+          - generic [ref=f3e58]: Ketika h diperkecil mendekati 0, titik Q bergerak mendekati P. Garis sekan berputar hingga menjadi garis singgung di P.
+          - generic [ref=f3e60]:
+            - generic:
+              - generic:
+                - img:
+                  - generic:
+                    - generic: "-8"
+                    - generic: "-6"
+                    - generic: "-4"
+                    - generic: "-2"
+                    - generic: "2"
+                    - generic: "4"
+                    - generic: "6"
+                    - generic: "8"
+                    - generic: "-4"
+                    - generic: "-2"
+                    - generic: "2"
+                    - generic: "4"
+          - generic [ref=f3e62]: Klik lanjut untuk melihat Q mendekati P(1, 0.25) hingga gradien m mendekati f'(1) = 0.50.
+        - generic [ref=f3e25]:
+          - button "Previous slide" [active] [ref=f3e26] [cursor=pointer]: ◀
+          - button "Next slide" [ref=f3e27] [cursor=pointer]: ▶
+        - button "Toggle parameter slider" [ref=f3e54] [cursor=pointer]: 🎚 Slider
+  - status

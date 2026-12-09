@@ -1,0 +1,24 @@
+- generic [ref=f1e3]:
+  - generic [ref=f1e5]:
+    - generic [ref=f1e6]: "Geometri: Lingkaran Satuan & Kurva Sinus"
+    - generic [ref=f1e8]:
+      - generic:
+        - generic:
+          - img:
+            - generic:
+              - generic: "-8"
+              - generic: "-6"
+              - generic: "-4"
+              - generic: "-2"
+              - generic: "2"
+              - generic: "4"
+              - generic: "6"
+              - generic: "8"
+              - generic: "-4"
+              - generic: "-2"
+              - generic: "2"
+              - generic: "4"
+  - generic [ref=f1e9]:
+    - button "Previous slide" [ref=f1e10] [cursor=pointer]: ◀
+    - button "Next slide" [ref=f1e11] [cursor=pointer]: ▶
+  - button "Toggle parameter slider" [ref=f1e12] [cursor=pointer]: 🎚 Slider

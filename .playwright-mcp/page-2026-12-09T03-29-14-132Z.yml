@@ -1,0 +1,68 @@
+- generic [ref=e1]:
+  - complementary "Menu utama" [ref=e2]:
+    - generic [ref=e3]:
+      - generic [aria-hidden] [ref=e4]: ∑
+      - button "Buka sidebar" [ref=e5] [cursor=pointer]
+    - navigation [ref=e8]:
+      - link "Editor Geometri" [ref=e9] [cursor=pointer]:
+        - /url: "#geometri"
+      - link "Editor KaTeX" [ref=e13] [cursor=pointer]:
+        - /url: "#katex"
+      - link "Studio Slide" [ref=e17] [cursor=pointer]:
+        - /url: "#slide"
+  - main [ref=e21]:
+    - iframe [active] [ref=e22]:
+      - generic [active] [ref=f3e1]:
+        - generic [ref=f3e2]:
+          - button "＋ Slide" [ref=f3e3] [cursor=pointer]
+          - button "⧉ Duplikat" [ref=f3e4] [cursor=pointer]
+          - button "T Teks" [ref=f3e5] [cursor=pointer]
+          - button "⬆ HTML…" [ref=f3e6] [cursor=pointer]
+          - button "🖼 Gambar" [ref=f3e7] [cursor=pointer]
+          - generic [ref=f3e8]: Transisi
+          - combobox [ref=f3e9] [cursor=pointer]:
+            - option "Geser" [selected]
+            - option "Pudar"
+            - option "Zoom"
+          - button "Move slide up" [ref=f3e10] [cursor=pointer]: ↑
+          - button "Move slide down" [ref=f3e11] [cursor=pointer]: ↓
+          - button "Hapus slide" [ref=f3e12] [cursor=pointer]
+          - button "👁 Step Preview" [ref=f3e13] [cursor=pointer]
+          - generic [ref=f3e14]: Memuat deck “fourier.json”…
+          - button "Import deck JSON" [ref=f3e15] [cursor=pointer]: 📥 Import JSON
+          - button "📂 Buka presentasi" [ref=f3e16] [cursor=pointer]
+          - generic "Jika dicentang, file hasil simpan langsung membuka mode presentasi (Esc untuk mengedit)" [ref=f3e17]:
+            - checkbox "buka langsung presentasi" [checked] [ref=f3e18] [cursor=pointer]
+            - text: buka langsung presentasi
+          - button "💾 Simpan .html" [ref=f3e19] [cursor=pointer]
+          - button "Presentasi" [ref=f3e20] [cursor=pointer]: ▶ Presentasi
+        - generic [ref=f3e21]:
+          - generic [ref=f3e25]:
+            - button "Previous slide" [ref=f3e26] [cursor=pointer]: ◀
+            - button "Next slide" [ref=f3e27] [cursor=pointer]: ▶
+          - generic [ref=f3e30]:
+            - paragraph [ref=f3e31]: "Pilih objek di slide (Shift/Ctrl+klik atau seret kotak di area kosong untuk memilih banyak; Ctrl+A semua; panah = geser). Atau atur urutan klik di bawah. Klik dua kali teks untuk mengedit; seret file .html ke slide. Presentasi: → / ←, Esc keluar."
+            - text: Latar slide
+            - generic [ref=f3e32]:
+              - text: warna
+              - textbox "warna" [ref=f3e33]: "#ffffff"
+            - generic [ref=f3e34]:
+              - text: ukuran
+              - combobox "ukuran" [ref=f3e35] [cursor=pointer]:
+                - option "Penuh (cover)" [selected]
+                - option "Muat (contain)"
+                - option "Rentang"
+            - button "Gambar latar…" [ref=f3e36] [cursor=pointer]
+            - button "Hapus gambar latar" [ref=f3e37] [cursor=pointer]
+            - button "Ambil warna dari gambar latar" [ref=f3e38] [cursor=pointer]
+            - button "Terapkan latar ke semua slide" [ref=f3e39] [cursor=pointer]
+            - separator [ref=f3e40]
+            - text: Urutan klik slide ini
+            - paragraph
+            - textbox "A1 A>kanan-atas*0.5, B1-2 G1>muncul" [ref=f3e41]:
+              - /placeholder: "A1\nA>kanan-atas*0.5, B1-2\nG1>muncul"
+            - generic [ref=f3e42]:
+              - text: Objek yang disebut mulai tersembunyi
+              - checkbox "Objek yang disebut mulai tersembunyi" [ref=f3e43] [cursor=pointer]
+            - paragraph [ref=f3e44]: "Satu baris = satu klik; token dijalankan berurutan, tanda + = serentak. A2 / B3-5: langkah widget A>kanan-atas*0.5: pindah + skala (tengah, kiri, kanan, atas, bawah, kiri-atas, kanan-atas, kiri-bawah, kanan-bawah) T1>@480:100: ke koordinat (pusat objek, kanvas 960×540) G1>kembali / muncul / hilang A2-3&B1-2: kontainer serentak, langkah demi langkah (A2 bersama B1, lalu A3 bersama B2) + = jalan serentak bebas, , = berurutan (dengan jeda) Contoh: A1, A>kiri-atas*0.5+B1-2Kosong = semua langkah widget berurutan."
+  - status

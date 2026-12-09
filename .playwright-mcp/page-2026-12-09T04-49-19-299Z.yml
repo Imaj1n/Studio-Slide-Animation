@@ -1,0 +1,26 @@
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: Penurunan Differensial & Visualisasi Kartesian
+    - generic [ref=e8]: Dari gradien garis sekan (laju perubahan rata-rata) menuju garis singgung (laju perubahan sesaat)
+    - generic [ref=e10]:
+      - generic:
+        - generic:
+          - img:
+            - generic:
+              - generic: "-8"
+              - generic: "-6"
+              - generic: "-4"
+              - generic: "-2"
+              - generic: "2"
+              - generic: "4"
+              - generic: "6"
+              - generic: "8"
+              - generic: "-4"
+              - generic: "-2"
+              - generic: "2"
+              - generic: "4"
+    - generic [ref=e12]: Turunan df/dx menyatakan kemiringan (gradien) garis singgung kurva y = f(x) pada setiap titik x.
+  - generic [ref=e14]:
+    - button "Previous slide" [ref=e15] [cursor=pointer]: ◀
+    - button "Next slide" [ref=e16] [cursor=pointer]: ▶
+  - button "Toggle parameter slider" [ref=e17] [cursor=pointer]: 🎚 Slider

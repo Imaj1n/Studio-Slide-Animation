@@ -1,0 +1,12 @@
+- generic [ref=e1]:
+  - main [ref=e21]:
+    - iframe [active] [ref=e22]:
+      - generic [ref=f3e23]:
+        - generic [ref=f3e52]:
+          - generic [ref=f3e53]: Dari Harmonik Bunga ke Persamaan Laplace & Poisson
+          - generic [ref=f3e55]: Tekan panah kanan (→) untuk transformasi persamaan Laplace menjadi Poisson
+          - generic [ref=f3e58]: "Laplace (∇²u = 0): medan harmonik tanpa sumber. | Poisson (∇²u = f): medan dengan fungsi sumber f(x, y)."
+        - generic [ref=f3e25]:
+          - button "Previous slide" [ref=f3e26] [cursor=pointer]: ◀
+          - button "Next slide" [ref=f3e27] [cursor=pointer]: ▶
+  - status
